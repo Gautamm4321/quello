@@ -38,7 +38,7 @@ export default function Footer() {
       </div>
 
       <div className="q-foot-bottom">
-        <span>&copy; {new Date().getFullYear()} Quello Marketing Solutions. All rights reserved.</span>
+        <span>&copy; 2026 Quello Marketing Solutions. All rights reserved.</span>
         <span className="q-foot-made">Bandra West, Mumbai</span>
       </div>
     </footer>
