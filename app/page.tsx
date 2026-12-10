@@ -1,16 +1,33 @@
-import Revolve from "./components/Revolve";
-import ServicesList from "./components/ServicesList";
-import Steps3D from "./components/Steps3D";
-import Cases3D from "./components/Cases3D";
-import Footer from "./components/Footer";
+import "./st.css";
+import Preloader from "./st/Preloader";
+import SmoothScroll from "./st/SmoothScroll";
+import Reveals from "./st/Reveals";
+import Cursor from "./st/Cursor";
+import MenuTab from "./st/MenuTab";
+import MiniLogo from "./st/MiniLogo";
+import Hero from "./st/Hero";
+import WaveBand from "./st/WaveBand";
+import ServiceSlider from "./st/ServiceSlider";
+import GiantPin from "./st/GiantPin";
+import WorkWall from "./st/WorkWall";
+import MakeItStick from "./st/MakeItStick";
+import Footer from "./st/Footer";
 
 export default function Home() {
   return (
-    <main>
-      <Revolve />
-      <ServicesList />
-      <Steps3D />
-      <Cases3D />
+    <main className="st">
+      <Preloader />
+      <SmoothScroll />
+      <Reveals />
+      <Cursor />
+      <MenuTab />
+      <MiniLogo />
+      <Hero />
+      <WaveBand />
+      <ServiceSlider />
+      <GiantPin />
+      <WorkWall />
+      <MakeItStick />
       <Footer />
     </main>
   );
