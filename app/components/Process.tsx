@@ -71,13 +71,21 @@ export default function Process() {
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     const smooth = (t: number) => t * t * (3 - 2 * t);
     const shapes = [sample(drawBulb, 2.6), sample(drawGear, 2.45), sample(drawRocket, 2.7)];
-    const parts = Array.from({ length: PCOUNT }, () => ({ rx: Math.random() - 0.5, ry: Math.random(), sp: 0.7 + Math.random() * 0.6 }));
+    const parts = Array.from({ length: PCOUNT }, () => { const r = Math.random(); return { rx: Math.random() - 0.5, ry: Math.random(), sp: 0.7 + Math.random() * 0.6, col: r < 0.5 ? 0 : r < 0.76 ? 1 : 2 }; });
 
-    // glow sprite
-    const sp = document.createElement("canvas"); sp.width = sp.height = 24;
-    const sx = sp.getContext("2d")!; const g = sx.createRadialGradient(12, 12, 0, 12, 12, 12);
-    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.45, "rgba(226,234,255,0.65)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    sx.fillStyle = g; sx.beginPath(); sx.arc(12, 12, 12, 0, 7); sx.fill();
+    // brand-coloured glow sprites: white, volt lime, elite blue
+    const makeSprite = (core: string, mid: string) => {
+      const c = document.createElement("canvas"); c.width = c.height = 24;
+      const g2 = c.getContext("2d")!; const gr = g2.createRadialGradient(12, 12, 0, 12, 12, 12);
+      gr.addColorStop(0, core); gr.addColorStop(0.45, mid); gr.addColorStop(1, "rgba(255,255,255,0)");
+      g2.fillStyle = gr; g2.beginPath(); g2.arc(12, 12, 12, 0, 7); g2.fill();
+      return c;
+    };
+    const sprites = [
+      makeSprite("rgba(255,255,255,1)", "rgba(230,238,255,0.6)"),
+      makeSprite("rgba(226,255,122,1)", "rgba(209,255,66,0.55)"),
+      makeSprite("rgba(140,185,255,1)", "rgba(2,81,176,0.5)"),
+    ];
 
     const can = canRef.current!; const ctx = can.getContext("2d")!;
     let w = 0, h = 0, dpr = 1;
@@ -123,7 +131,7 @@ export default function Process() {
           const x = ax + (bx - ax) * e + pr.rx * sc * w * 0.24 * pr.sp;
           const y = ay + (by - ay) * e + sc * (40 + pr.ry * h * 0.3) * pr.sp; // flow downward while scattered
           ctx.globalAlpha = 0.55 + 0.45 * (1 - sc);
-          ctx.drawImage(sp, x - size / 2, y - size / 2, size, size);
+          ctx.drawImage(sprites[pr.col], x - size / 2, y - size / 2, size, size);
         }
         ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
 

@@ -3,6 +3,8 @@
 :root {
   --bg: transparent;
   --fg: #f3f3f1;
+  --blue: #0251B0;
+  --lime: #D1FF42;
 }
 
 * {
@@ -303,7 +305,7 @@ body {
 .q-left { left: clamp(1rem,3vw,3.5rem); text-align: left; }
 .q-right { right: clamp(1rem,3vw,3.5rem); text-align: right; }
 .q-eyebrow { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.55); }
-.q-side .q-eyebrow { display: block; margin-bottom: .9rem; color: #fff; font-size: .9rem; letter-spacing: .32em; }
+.q-side .q-eyebrow { display: block; margin-bottom: .9rem; color: var(--lime); font-size: .9rem; letter-spacing: .32em; }
 .q-side h3 { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: clamp(1.5rem,2.4vw,2.3rem); line-height: 1.04; text-transform: uppercase; color: #fff; }
 .q-side p { margin-top: .8rem; font-size: 21px; line-height: 1.6; color: #ffffff; }
 .q-rev-foot { position: absolute; bottom: clamp(1.5rem,4vh,3rem); left: 0; right: 0; text-align: center; z-index: 4; }
@@ -327,7 +329,7 @@ body {
 .q-img { background-size: cover; background-position: center; }
 .q-copy { display: flex; align-items: center; padding: clamp(2rem,6vw,6rem); }
 .q-copy-in { max-width: 540px; }
-.q-split-eye { display: block; font-family: var(--font-display), sans-serif; font-size: .82rem; letter-spacing: .28em; text-transform: uppercase; color: #ffffff; margin-bottom: 1.1rem; }
+.q-split-eye { display: block; font-family: var(--font-display), sans-serif; font-size: .82rem; letter-spacing: .28em; text-transform: uppercase; color: var(--lime); margin-bottom: 1.1rem; }
 .q-split-title { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: clamp(2.4rem,4.8vw,4.4rem); line-height: 1.02; text-transform: uppercase; color: #ffffff; margin-bottom: 1.5rem; letter-spacing: -.01em; }
 .q-split-text { font-size: clamp(1rem,1.25vw,1.2rem); line-height: 1.7; color: #ffffff; }
 @media (max-width: 760px) {
@@ -342,7 +344,7 @@ body {
 /* ===== Services — 3D octagon prism ===== */
 .q-serv { position: relative; z-index: 5; padding: 6rem 0 4.5rem; overflow: hidden; }
 .q-serv-head { text-align: center; margin-bottom: 1rem; padding: 0 1.4rem; }
-.q-serv-eye { display: block; font-family: var(--font-display), sans-serif; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: #fff; opacity: .72; margin-bottom: .8rem; }
+.q-serv-eye { display: block; font-family: var(--font-display), sans-serif; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--lime); opacity: .95; margin-bottom: .8rem; }
 .q-serv-title { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: clamp(2.2rem,5vw,4rem); text-transform: uppercase; color: #fff; letter-spacing: -.01em; }
 
 .q-oct-scene {
@@ -413,7 +415,7 @@ body {
 .q-case-cat { font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: .55; }
 
 .q-cases-progress { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: min(240px, 56vw); height: 2px; background: rgba(255,255,255,.16); border-radius: 2px; overflow: hidden; }
-.q-cases-bar { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left center; transform: scaleX(.08); }
+.q-cases-bar { display: block; height: 100%; width: 100%; background: var(--lime); box-shadow: 0 0 12px 1px rgba(209,255,66,.5); transform-origin: left center; transform: scaleX(.08); }
 
 /* r 1796807654 */
 
@@ -449,8 +451,8 @@ body {
 
 /* ===== Hero orbit (brand thumbnails circling the head) ===== */
 .q-orbit-stage { position: relative; width: 100%; max-width: 1120px; height: clamp(620px, 96vh, 960px); margin: 0 auto; }
-.q-orbit-path { position: absolute; left: 50%; top: 22%; width: min(60vw, 720px); height: 34%; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,.10); border-radius: 50%; z-index: 0; }
-.q-orbit-glow { position: absolute; left: 50%; top: 22%; width: min(52vw, 620px); height: 42%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(120,130,160,.16), transparent 68%); filter: blur(12px); z-index: 0; pointer-events: none; }
+.q-orbit-path { position: absolute; left: 50%; top: 22%; width: min(60vw, 720px); height: 34%; transform: translate(-50%, -50%); border: 1px solid rgba(77,143,224,.35); border-radius: 50%; z-index: 0; box-shadow: 0 0 40px -6px rgba(2,81,176,.4); }
+.q-orbit-glow { position: absolute; left: 50%; top: 22%; width: min(56vw, 680px); height: 46%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(2,81,176,.4), rgba(2,81,176,.12) 45%, transparent 70%); filter: blur(22px); z-index: 0; pointer-events: none; }
 .q-orbit-item {
   position: absolute; left: 0; top: 0;
   width: clamp(120px, 12vw, 164px); aspect-ratio: 3 / 4;
@@ -479,13 +481,13 @@ body {
 .q-part-text.left { left: 7vw; text-align: left; }
 .q-part-text.right { left: 56%; text-align: left; }
 .q-part-no { display: block; font-family: var(--font-display), sans-serif; font-size: clamp(6rem,13vw,12rem); line-height: .82; color: #fff; opacity: .12; letter-spacing: -.03em; margin-bottom: .2rem; }
-.q-part-tag { display: block; margin-top: .2rem; font-size: .82rem; letter-spacing: .28em; text-transform: uppercase; color: #fff; opacity: .66; }
+.q-part-tag { display: block; margin-top: .2rem; font-size: .82rem; letter-spacing: .28em; text-transform: uppercase; color: var(--lime); opacity: .95; }
 .q-part-name { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: clamp(2.8rem,5vw,4.4rem); text-transform: uppercase; color: #fff; margin: .3rem 0 .8rem; letter-spacing: -.01em; line-height: .98; }
 .q-part-desc { font-size: clamp(1.02rem,1.25vw,1.2rem); line-height: 1.66; color: #fff; opacity: .85; max-width: 440px; }
 
 .q-part-dots { position: absolute; bottom: 7vh; left: 50%; transform: translateX(-50%); display: flex; gap: .6rem; z-index: 5; }
 .q-part-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.28); transition: all .3s; }
-.q-part-dot.on { width: 30px; border-radius: 6px; background: #fff; box-shadow: 0 0 14px 2px rgba(255,255,255,.5); }
+.q-part-dot.on { width: 30px; border-radius: 6px; background: var(--lime); box-shadow: 0 0 14px 2px rgba(209,255,66,.55); }
 
 @media (max-width: 680px) {
   .q-part-text { width: 80vw; left: 50% !important; right: auto !important; transform: translate(-50%,0); text-align: center; top: auto; bottom: 12vh; }
@@ -509,13 +511,13 @@ body {
 .q-foot-tag { font-size: 1rem; line-height: 1.6; color: #fff; opacity: .72; margin-bottom: 1.4rem; }
 .q-foot-social { display: flex; gap: 1.1rem; }
 .q-foot-social a { font-size: .86rem; letter-spacing: .04em; color: #fff; opacity: .7; text-decoration: none; transition: opacity .2s; }
-.q-foot-social a:hover { opacity: 1; }
-.q-foot-col h4 { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: .82rem; letter-spacing: .26em; text-transform: uppercase; color: #fff; opacity: .55; margin-bottom: 1.1rem; }
+.q-foot-social a:hover { opacity: 1; color: var(--lime); }
+.q-foot-col h4 { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: .82rem; letter-spacing: .26em; text-transform: uppercase; color: var(--lime); opacity: .85; margin-bottom: 1.1rem; }
 .q-foot-col a { display: block; font-size: 1rem; color: #fff; opacity: .82; text-decoration: none; margin-bottom: .6rem; transition: opacity .2s, transform .2s; width: fit-content; }
-.q-foot-col a:hover { opacity: 1; transform: translateX(3px); }
+.q-foot-col a:hover { opacity: 1; color: var(--lime); transform: translateX(3px); }
 .q-foot-line { font-size: .98rem; line-height: 1.7; color: #fff; opacity: .72; margin-bottom: .8rem; }
 .q-foot-mail { display: inline-block; font-size: 1rem; color: #fff; opacity: .9; text-decoration: none; margin-bottom: .8rem; border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 2px; }
-.q-foot-mail:hover { border-color: #fff; }
+.q-foot-mail:hover { border-color: var(--lime); color: var(--lime); }
 .q-foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; max-width: 1240px; margin: clamp(3rem,5vw,4.5rem) auto 0; padding-top: 1.6rem; border-top: 1px solid rgba(255,255,255,.08); }
 .q-foot-bottom span { font-size: .82rem; color: #fff; opacity: .5; letter-spacing: .02em; }
 @media (max-width: 860px) { .q-foot-top { grid-template-columns: 1fr 1fr; } .q-foot-brand { grid-column: 1 / -1; } }
@@ -531,9 +533,9 @@ body {
   opacity: 0; transform: translateY(-12px) scale(.96); pointer-events: none; transition: opacity .5s ease, transform .5s cubic-bezier(.22,.61,.36,1); }
 .q-nav.show { opacity: 1; transform: none; pointer-events: auto; }
 .q-nav a { position: relative; font-size: .9rem; letter-spacing: .01em; color: #fff; opacity: .82; text-decoration: none; padding: .55rem 1rem; border-radius: 100px; transition: opacity .2s, background .25s, color .25s; }
-.q-nav a:not(.cta):hover { opacity: 1; background: rgba(255,255,255,.1); }
-.q-nav a.cta { opacity: 1; background: #fff; color: #0a0a0a; font-weight: 500; padding: .58rem 1.35rem; letter-spacing: .01em; }
-.q-nav a.cta:hover { background: #d9d9d9; }
+.q-nav a:not(.cta):hover { opacity: 1; color: var(--lime); background: rgba(209,255,66,.1); }
+.q-nav a.cta { opacity: 1; background: var(--lime); color: #0a1400; font-weight: 600; padding: .58rem 1.35rem; letter-spacing: .01em; }
+.q-nav a.cta:hover { background: #e3ff7a; box-shadow: 0 0 20px -2px rgba(209,255,66,.6); }
 @media (max-width: 680px) { .q-nav { gap: .15rem; padding: .35rem .38rem; } .q-nav a:not(.cta) { display: none; } }
 
 /* r 1796815229 */
@@ -541,3 +543,107 @@ body {
 /* r 1796815293 */
 
 /* r 1796815460 */
+
+/* r 1796818768 */
+
+/* ======================================================
+   BRAND COLORS — Elite Blue #0251B0 + Volt Lime #D1FF42
+   ====================================================== */
+:root { --blue: #0251B0; --lime: #D1FF42; --blue-deep: #021b45; }
+body { background-color: #04070f; }
+
+/* --- Nav: lime CTA + lime hover --- */
+.q-nav a:not(.cta):hover { background: rgba(209,255,66,.15); color: var(--lime); opacity: 1; }
+.q-nav a.cta { background: var(--lime); color: #06243d; }
+.q-nav a.cta:hover { background: #c4f531; }
+
+/* --- Eyebrows / small labels -> lime --- */
+.q-serv-eye, .q-cases-eye, .q-part-eye, .q-eyebrow, .q-side .q-eyebrow,
+.q-split-eye, .q-part-tag, .q-foot-col h4 { color: var(--lime) !important; opacity: .92; }
+
+/* --- Hero orbit: blue glow + scroll cue lime --- */
+.q-orbit-path { border-color: rgba(2,81,176,.4); }
+.q-orbit-glow { background: radial-gradient(ellipse at center, rgba(2,81,176,.26), transparent 68%); }
+.q-rev-cue { color: var(--lime); opacity: .8; }
+
+/* --- Services octagon: lime icons --- */
+.q-oct-icon { color: var(--lime); background: rgba(209,255,66,.12); border-color: rgba(209,255,66,.4); }
+
+/* --- Case Studies: lime progress bar --- */
+.q-cases-bar { background: var(--lime); box-shadow: 0 0 10px 1px rgba(209,255,66,.5); }
+
+/* --- Process: BLUE section bg + lime accents --- */
+.q-part-sticky { background: radial-gradient(135% 95% at 50% 12%, #0a47a0 0%, #042057 42%, #01050f 100%); }
+.q-part-no { color: var(--lime); opacity: .14; }
+.q-part-dot.on { background: var(--lime); box-shadow: 0 0 14px 2px rgba(209,255,66,.6); }
+
+/* --- Footer: deep blue bg + lime accents --- */
+.q-foot { background: #03122c; border-top: 1px solid rgba(209,255,66,.3); }
+.q-foot-mail { color: var(--lime); border-bottom-color: rgba(209,255,66,.5); }
+.q-foot-mail:hover { border-color: var(--lime); }
+.q-foot-social a:hover, .q-foot-col a:hover { color: var(--lime); opacity: 1; }
+
+/* r 1796818989 */
+
+/* ======================================================
+   FULL-COLOR SECTIONS — no black. Blue + Lime alternating
+   ====================================================== */
+html, body { background-color: #022457; }
+
+/* ---- HERO (Revolve) -> BLUE ---- */
+.q-rev-hero { background: linear-gradient(165deg, #0a46a0 0%, #021a45 100%); }
+
+/* ---- ABOUT -> LIME (dark text) ---- */
+.q-split, .q-split-sticky { background: var(--lime); }
+.q-split-eye { color: #0251B0 !important; opacity: 1; }
+.q-split-title { color: #04131f; text-shadow: none; }
+.q-split-text { color: #0c2236; }
+
+/* ---- SERVICES -> BLUE ---- */
+.q-serv { background: linear-gradient(165deg, #0a46a0 0%, #021a45 100%); }
+
+/* ---- CASE STUDIES -> LIME (dark text) ---- */
+.q-cases, .q-cases-sticky { background: var(--lime); }
+.q-cases-title { color: #04131f; }
+.q-case-brand { color: #04131f; }
+.q-cases-progress { background: rgba(4,19,31,.2); }
+.q-cases-bar { background: #0251B0; box-shadow: 0 0 10px 1px rgba(2,81,176,.5); }
+
+/* ---- PROCESS -> BLUE (keep gradient) + also color the tall container ---- */
+.q-part { background: #021a45; }
+
+/* ---- FOOTER -> LIME (dark text) ---- */
+.q-foot { background: var(--lime); border-top: 1px solid rgba(4,19,31,.22); }
+.q-foot-tag { color: #0c2236; opacity: .92; }
+.q-foot-col h4 { color: #0251B0 !important; opacity: 1; }
+.q-foot-col a, .q-foot-social a, .q-foot-line { color: #0c2236; opacity: .9; }
+.q-foot-col a:hover, .q-foot-social a:hover { color: #0251B0; opacity: 1; }
+.q-foot-mail { color: #0251B0; border-bottom-color: rgba(2,81,176,.5); }
+.q-foot-mail:hover { border-color: #0251B0; }
+.q-foot-bottom { border-top-color: rgba(4,19,31,.18); }
+.q-foot-bottom span { color: #0c2236; opacity: .72; }
+.q-foot-logo { filter: brightness(0); }
+
+/* ---- fixed corner logo: outline so it reads on both blue & lime ---- */
+.q-rev-logo { filter: drop-shadow(0 0 2px rgba(0,0,0,.7)) drop-shadow(0 2px 8px rgba(0,0,0,.4)); }
+
+/* r 1796819291 */
+
+/* ======================================================
+   Reflected-light (glossy) blue sections
+   ====================================================== */
+.q-rev-hero, .q-serv {
+  background:
+    radial-gradient(58% 48% at 76% 10%, rgba(140,190,255,.55) 0%, rgba(140,190,255,0) 60%),
+    radial-gradient(70% 60% at 20% 95%, rgba(90,150,235,.35) 0%, rgba(90,150,235,0) 60%),
+    linear-gradient(160deg, #0f5cc2 0%, #083f90 52%, #052f7a 100%);
+}
+.q-part { background: #052a70; }
+.q-part-sticky {
+  background:
+    radial-gradient(60% 45% at 50% 6%, rgba(140,190,255,.5) 0%, rgba(140,190,255,0) 58%),
+    radial-gradient(70% 55% at 85% 95%, rgba(90,150,235,.3) 0%, rgba(90,150,235,0) 60%),
+    linear-gradient(170deg, #0e58bd 0%, #063a8a 55%, #04276a 100%);
+}
+
+/* r 1796819489 */
