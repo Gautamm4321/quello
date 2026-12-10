@@ -1,18 +1,16 @@
 import Revolve from "./components/Revolve";
-import About from "./components/About";
-import Services from "./components/Services";
-import CaseStudies from "./components/CaseStudies";
-import Process from "./components/Process";
+import ServicesList from "./components/ServicesList";
+import Steps3D from "./components/Steps3D";
+import Cases3D from "./components/Cases3D";
 import Footer from "./components/Footer";
 
 export default function Home() {
   return (
     <main>
       <Revolve />
-      <About />
-      <Services />
-      <CaseStudies />
-      <Process />
+      <ServicesList />
+      <Steps3D />
+      <Cases3D />
       <Footer />
     </main>
   );

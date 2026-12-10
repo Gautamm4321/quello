@@ -16,9 +16,7 @@ export default function Nav() {
 
   return (
     <nav className={`q-nav${show ? " show" : ""}`} aria-hidden={!show}>
-      <a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#work">Work</a>
       <a href="#contact" className="cta">Contact</a>
     </nav>
   );

@@ -22,16 +22,20 @@ export default function Revolve() {
 
   useEffect(() => {
     let raf = 0;
+    let lastY = -1;
     let base = 0;
     const tick = () => {
       const stage = stageRef.current;
-      if (stage) {
+      // orbit only runs while the hero is on screen (saves work on phones)
+      const heroOn = secRef.current ? secRef.current.getBoundingClientRect().bottom > 0 : true;
+      if (stage && heroOn) {
         const w = stage.clientWidth;
         const h = stage.clientHeight;
         const cx = w / 2;
         const cy = h * 0.22;                 // orbit centre ≈ eye level
-        const RX = Math.min(w * 0.30, 360);  // horizontal radius
-        const RY = h * 0.17;                 // vertical radius (tilted ellipse)
+        const mob = w < 640;                 // phones: keep the same wide, flat ellipse as desktop
+        const RX = mob ? w * 0.38 : Math.min(w * 0.30, 360);  // horizontal radius
+        const RY = mob ? RX * 0.46 : h * 0.17;                 // vertical radius (tilted ellipse)
         base += 0.0055;
         for (let i = 0; i < N; i++) {
           const el = items.current[i];
@@ -54,7 +58,7 @@ export default function Revolve() {
         const scrollable = Math.max(sec.offsetHeight - vh, 1);
         const pr = Math.min(Math.max(window.scrollY / scrollable, 0), 1);
         const e = pr < 0.5 ? 2 * pr * pr : 1 - Math.pow(-2 * pr + 2, 2) / 2;
-        const smallW = 170;
+        const smallW = logo.offsetWidth || 170; // 170 desktop, smaller on phones (css)
         const hNat = (smallW * 300) / 880;
         const bigW = Math.min(vw * 0.7, 720);
         const s0 = bigW / smallW;
@@ -66,6 +70,23 @@ export default function Revolve() {
         const x = cx0 + (cornerX - cx0) * e;
         const y = cy0 + (cornerY - cy0) * e;
         logo.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
+        if (window.scrollY !== lastY) {
+          lastY = window.scrollY;
+          let light = false, foot = false;
+          if (pr > 0.98) {
+            const under = document.elementFromPoint(x + (smallW * sc) / 2, y + (hNat * sc) / 2) as HTMLElement | null;
+            light = !!under?.closest?.(".q-sv, .q-foot");
+            // hide only while the footer's own logo would sit on top of this one
+            const fl = document.querySelector(".q-foot-logo");
+            if (fl) {
+              const fr = fl.getBoundingClientRect();
+              const lw = smallW * sc, lh = hNat * sc;
+              foot = fr.bottom > y + 4 && fr.top < y + lh - 4 && fr.right > x && fr.left < x + lw;
+            }
+          }
+          logo.classList.toggle("dark", light);
+          logo.classList.toggle("hide", foot);
+        }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -74,6 +95,7 @@ export default function Revolve() {
   }, []);
 
   return (
+    <>
     <section ref={secRef} className="q-rev-hero">
       <div className="q-rev-sticky">
         <div className="q-side q-left">
@@ -107,9 +129,11 @@ export default function Revolve() {
         </div>
       </div>
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={logoRef} className="q-rev-logo" src="/assets/brand/white-hd.png" alt="Quello" />
       <div className="q-rev-cue"><span>scroll</span></div>
     </section>
+    {/* logo lives outside the hero so it stays on top of every section */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img ref={logoRef} className="q-rev-logo" src="/assets/brand/white-hd.png" alt="Quello" />
+    </>
   );
 }
