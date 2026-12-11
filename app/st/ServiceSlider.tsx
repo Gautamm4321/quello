@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { SERVICES } from "./data";
+import Arrow from "./Arrow";
 
 const N = SERVICES.length;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -83,11 +84,13 @@ export default function ServiceSlider() {
             <span className="st-chip sts2-chip">WHAT WE DO</span>
             <span className="sts2-count" aria-hidden="true"><b>{pad(active + 1)}</b><i>/{pad(N)}</i></span>
           </div>
-          <h2 className="sts2-name" key={`n-${active}`}>
+          <div className="sts2-namebox">
+          <h2 className="sts2-name" key={`n-${active}`} style={{ "--nl": s.name.length } as CSSProperties}>
             {s.name.split(" ").map((w, i) => (
               <span key={i} className="sts2-w" style={{ "--k": i } as CSSProperties}><span>{w}</span></span>
             ))}
           </h2>
+          </div>
           <p className="sts2-desc" key={`d-${active}`}>{s.desc}</p>
           <ul className="sts2-tags" key={`t-${active}`}>
             {s.tags.map((t, i) => (
@@ -100,9 +103,9 @@ export default function ServiceSlider() {
             ))}
           </ul>
           <div className="sts2-ctrl">
-            <button type="button" className="sts2-arrow" onClick={() => go(active - 1)} aria-label="Previous service">←</button>
-            <button type="button" className="sts2-arrow" onClick={() => go(active + 1)} aria-label="Next service">→</button>
-            <a href="#contact" className="sts2-cta">START A PROJECT <i>↗</i></a>
+            <button type="button" className="sts2-arrow" onClick={() => go(active - 1)} aria-label="Previous service"><Arrow dir="left" /></button>
+            <button type="button" className="sts2-arrow" onClick={() => go(active + 1)} aria-label="Next service"><Arrow /></button>
+            <a href="#contact" className="sts2-cta">START A PROJECT <i><Arrow dir="up-right" /></i></a>
           </div>
         </div>
 

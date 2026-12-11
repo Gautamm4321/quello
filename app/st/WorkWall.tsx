@@ -4,6 +4,9 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { BRANDS } from "./data";
 import Chars from "./Chars";
 
+// product cut-out widths (vw), tuned per shape so they all read at a similar size
+const PW: Record<string, number> = { lipstick: 3.4, sofa: 16.5, shoe: 11, radio: 10.5, cup: 8, tabasco: 7.6, cola: 7, redbull: 7, tube: 7 };
+
 const TILTS = [-4, 3, -2, 5, -5, 2, 4, -3, 3];
 
 /** Case studies as taped posters on a pin board; columns drift at different speeds. */
@@ -45,7 +48,7 @@ export default function WorkWall() {
       <figcaption className="stk-tag">
         <span className="st-chip">{b.name.toUpperCase()}</span>
       </figcaption>
-      <img className="stk-prod" src={b.prod} alt="" loading="lazy" />
+      <img className="stk-prod" src={b.prod} alt="" loading="lazy" style={{ "--pw": PW[b.prod.split("/").pop()!.replace(".webp", "")] ?? 8.5 } as CSSProperties} />
     </figure>
   );
 

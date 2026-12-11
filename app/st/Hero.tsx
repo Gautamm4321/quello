@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import Chars from "./Chars";
 import LogoSticker from "./LogoSticker";
+import Arrow from "./Arrow";
 
 const EDGES = 40;
 
@@ -82,7 +83,7 @@ function ServicePicker() {
         })}
       </ul>
       <a className="pk-send" href={href}>
-        SEND BRIEF <b>{sel.length}</b> <i>→</i>
+        SEND BRIEF <b>{sel.length}</b> <i><Arrow /></i>
       </a>
     </div>
   );
@@ -172,7 +173,7 @@ export default function Hero() {
             <Chars text={"ELEVATE\nYOUR BRAND"} delay={200} />
           </h1>
           <p className="sth-sub">Faster ideation. Faster execution. Faster results.</p>
-          <a href="#contact" className="st-btn">LET&apos;S TALK <i>↗</i></a>
+          <a href="#contact" className="st-btn">LET&apos;S TALK <i><Arrow dir="up-right" /></i></a>
         </div>
         <p className="sth-hint st-hand">scroll down, it gets fun ↓</p>
       </div>

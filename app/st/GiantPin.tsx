@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import Chars from "./Chars";
 import LogoSticker from "./LogoSticker";
+import Arrow from "./Arrow";
 
 type Row = { n: string; a: string; b: string; d: string; pts: string[]; img: string; tone: "flame" | "deep" | "cream" };
 
@@ -153,7 +154,7 @@ export default function GiantPin() {
             <span className="sgh-outro-k">THAT&apos;S THE</span>
             <LogoSticker className="sgh-outro-logo" />
             <span className="sgh-outro-k">WAY.</span>
-            <a href="#contact" className="st-btn">LET&apos;S TALK <i>↗</i></a>
+            <a href="#contact" className="st-btn">LET&apos;S TALK <i><Arrow dir="up-right" /></i></a>
           </div>
         </div>
 
