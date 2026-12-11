@@ -540,8 +540,8 @@ html[data-loading] .st-minilogo { transform: translateY(-220%); }
    ===================================================================== */
 .sgh { position: relative; z-index: 13; background: var(--oak); height: 500vh; }
 .sgh-brow { position: absolute; left: 0; right: 0; top: calc(-1 * var(--arc) + 1px); height: var(--arc); background: var(--oak); pointer-events: none; -webkit-mask: var(--curve-up) 0 0 / 100% 100% no-repeat; mask: var(--curve-up) 0 0 / 100% 100% no-repeat; }
-.sgh-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1800px; background: radial-gradient(80% 70% at 50% 40%, #fbf3ea 0%, var(--oak) 62%, #d4b593 100%); }
-.sgh-track { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; gap: 4vw; padding: 0 8vw 0 6vw; width: max-content; will-change: transform; transform-style: preserve-3d; }
+.sgh-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(80% 70% at 50% 40%, #fbf3ea 0%, var(--oak) 62%, #d4b593 100%); }
+.sgh-track { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; gap: 4vw; padding: 0 8vw 0 6vw; width: max-content; will-change: transform; }
 
 .sgh-intro { flex: 0 0 auto; width: 52vw; display: flex; flex-direction: column; align-items: flex-start; gap: 1.8vw; color: var(--flame); }
 .sgh-chip { --chip-bg: var(--deep); --chip-ink: var(--cream); --chip-dot: var(--flame); }
@@ -554,7 +554,7 @@ html[data-loading] .st-minilogo { transform: translateY(-220%); }
 .sgh-card {
   position: relative; flex: 0 0 auto; width: 82vw; height: min(76svh, 47vw); border-radius: 2.6vw; overflow: hidden;
   display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 3vw; padding: 3.6vw 4vw;
-  box-shadow: 0 3vw 6vw rgba(58, 26, 14, 0.3); will-change: transform; transform-style: preserve-3d;
+  box-shadow: 0 3vw 6vw rgba(58, 26, 14, 0.3); will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
 .sgh-card--flame { background: var(--gloss-blue); color: var(--cream); }
 .sgh-card--deep { background: radial-gradient(90% 90% at 30% 20%, #5a2c19 0%, var(--deep) 60%, #24100a 100%); color: var(--cream); }
@@ -691,7 +691,7 @@ html[data-loading] .st-minilogo { transform: translateY(-220%); }
 .sts2-card.is-front { transform: rotateY(calc(var(--tx) * 10deg)) rotateX(calc(var(--ty) * -8deg)) rotate(-2deg); transition: transform 0.85s cubic-bezier(0.65, 0, 0.25, 1), filter 0.6s; }
 .sts2-card.is-out { transform: translate3d(-42vw, 6vw, 120px) rotate(-24deg); opacity: 0; }
 .sts2-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sts2-card figcaption { position: absolute; left: 1.2vw; right: 1.2vw; bottom: 1.2vw; display: flex; align-items: center; gap: 0.8vw; padding: 0.8vw 1vw; border-radius: 99px; background: rgba(36, 14, 6, 0.78); color: var(--cream); font: 800 max(11px, 0.95vw) / 1 var(--head); letter-spacing: 0.12em; backdrop-filter: blur(6px); }
+.sts2-card figcaption { position: absolute; left: 1.2vw; right: 1.2vw; bottom: 1.2vw; display: flex; align-items: center; gap: 0.8vw; padding: 0.8vw 1vw; border-radius: 99px; background: rgba(36, 14, 6, 0.78); color: var(--cream); font: 800 max(11px, 0.95vw) / 1 var(--head); letter-spacing: 0.12em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .sts2-card figcaption b { color: var(--flame); }
 .sts2-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(130deg, rgba(255, 255, 255, 0.28), transparent 38%); }
 
@@ -763,4 +763,18 @@ html[data-loading] .st-menu-tab { transform: translateY(-115%); }
 @media (max-width: 743px) {
   .st-menu-tab { right: 4vw; width: 21vw; height: 17vw; }
   .st-menu-sheet { font-size: 3.5vw; }
+}
+
+/* =====================================================================
+   iOS Safari safety net (WebKit only: -webkit-touch-callout exists only there)
+   ===================================================================== */
+@supports (-webkit-touch-callout: none) {
+  /* blend modes on big composited sections can render dark/blank on iOS */
+  .st-paper::before { mix-blend-mode: normal; opacity: 0.06; }
+  .st-paper { isolation: auto; }
+  .sc-face, .sc-edge { -webkit-backface-visibility: hidden; }
+  .sc-body, .sc-coin { -webkit-transform-style: preserve-3d; }
+  /* keep heavy 3D tilts flat inside sticky/clipped stages */
+  .sts2-card.is-front { transform: rotate(-2deg); }
+  .sts2-stack { -webkit-perspective: 1600px; }
 }

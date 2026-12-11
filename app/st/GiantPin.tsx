@@ -77,7 +77,8 @@ export default function GiantPin() {
         const left = card.offsetLeft - x;
         const c = (left + card.offsetWidth / 2 - vw / 2) / vw; // 0 = centred
         const a = Math.min(Math.abs(c), 1.4);
-        card.style.transform = `rotateY(${(c * -16).toFixed(2)}deg) scale(${(1 - a * 0.08).toFixed(3)})`;
+        // per-card perspective (not a shared preserve-3d scene): renders reliably in iOS Safari inside the sticky stage
+        card.style.transform = `perspective(1600px) rotateY(${(c * -16).toFixed(2)}deg) scale(${(1 - a * 0.08).toFixed(3)})`;
         for (const el of layers[i]) {
           const d = parseFloat(el.dataset.depth || "0");
           el.style.translate = `${(c * d * -22).toFixed(2)}vw 0`;
